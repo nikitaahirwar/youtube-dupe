@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { YOUTUBE_VIDEOS_API } from "../utils/constant";
+import { YOUTUBE_VIDEOS_API } from "../../utils/constant";
 import VideoCard, { AddVideoCard } from "./VideoCard";
 import { Link } from "react-router-dom";
 

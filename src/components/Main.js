@@ -1,5 +1,5 @@
 import ButtonList from "./ButtonList";
-import VideoContainer from "./VideoContainer";
+import VideoContainer from "./videos/VideoContainer";
 
 const Main = () => {
   return (

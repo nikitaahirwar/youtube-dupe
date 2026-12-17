@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import ChatMessage from "./ChatMessage";
 import { useDispatch, useSelector } from "react-redux";
-import { addMessage } from "../utils/chatSlice";
-import { randomStringGenerator } from "../utils/helper";
+import { addMessage } from "../../utils/chatSlice";
+import { randomStringGenerator } from "../../utils/helper";
 
 const LiveChat = () => {
   const dispatch = useDispatch();

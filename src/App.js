@@ -1,10 +1,9 @@
 import Body from "./components/Body";
-import Header from "./components/Header";
 import { Provider } from "react-redux";
 import store from "./utils/store";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import Main from "./components/Main";
-import WatchPage from "./components/WatchPage";
+import WatchVideo from "./components/videos/WatchVideo";
 import SearchResultPage from "./components/SearchResultPage";
 
 const appRouter = createBrowserRouter([
@@ -18,7 +17,7 @@ const appRouter = createBrowserRouter([
       },
       {
         path: "/watch",
-        element: <WatchPage />,
+        element: <WatchVideo />,
       },
       {
         path: "/search",

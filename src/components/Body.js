@@ -1,6 +1,6 @@
 import { Outlet } from "react-router-dom";
 import NavBar from "./NavBar";
-import Header from "./Header";
+import Header from "./header/Header";
 
 const Body = () => {
   return (

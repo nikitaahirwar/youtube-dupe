@@ -1,11 +1,11 @@
 import { useEffect } from "react";
 import { useDispatch } from "react-redux";
-import { closeMenu } from "../utils/appSlice";
+import { closeMenu } from "../../utils/appSlice";
 import { useSearchParams } from "react-router-dom";
-import CommentsContainer from "./CommentsContainer";
-import LiveChat from "./LiveChat";
+import CommentsContainer from "../comments/CommentsContainer";
+import LiveChat from "../chats/LiveChat";
 
-const WatchPage = () => {
+const WatchVideo = () => {
   const dispatch = useDispatch();
   const [searchParams] = useSearchParams();
   const videoId = searchParams.get("v");
@@ -34,4 +34,4 @@ const WatchPage = () => {
   );
 };
 
-export default WatchPage;
+export default WatchVideo;

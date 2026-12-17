@@ -1,9 +1,9 @@
 import { Menu, Bell, Search, Plus } from "lucide-react";
-import { userPhotoUrl, YOUTUBE_SEARCH_API } from "../utils/constant";
+import { userPhotoUrl, YOUTUBE_SEARCH_API } from "../../utils/constant";
 import { useDispatch, useSelector } from "react-redux";
-import { toggleMenu } from "../utils/appSlice";
+import { toggleMenu } from "../../utils/appSlice";
 import { useEffect, useState } from "react";
-import { cacheResults } from "../utils/searchSlice";
+import { cacheResults } from "../../utils/searchSlice";
 import { Link, useNavigate } from "react-router-dom";
 
 const Header = () => {
