@@ -10,14 +10,11 @@ import {
   VideoIcon,
   ArrowDownToLine,
   PlaySquare,
-  Menu,
 } from "lucide-react";
-import { useDispatch, useSelector } from "react-redux";
-import { toggleMenu } from "../utils/appSlice";
+import { useSelector } from "react-redux";
 import { Link } from "react-router-dom";
 
 const NavBar = () => {
-  const dispatch = useDispatch();
   const isMenuOpen = useSelector((store) => store.app.isMenuOpen);
 
   if (!isMenuOpen) {
@@ -48,24 +45,18 @@ const NavBar = () => {
   }
   return (
     <div
-      className={`fixed inset-0 z-40 bg-black/50
+      className={`z-40 bg-black/50
           transition-opacity duration-300
           ${isMenuOpen ? "opacity-100" : "opacity-0 pointer-events-none"}`}
     >
       <aside
-        className={`fixed top-0 left-0 z-50
+        className={`left-0 z-50
                         h-screen w-[240px] overflow-y-auto
                         bg-white shadow-lg
                         transition-transform duration-300 ease-in-out
                         ${isMenuOpen ? "translate-x-0" : "-translate-x-full"}`}
       >
         <div className="py-4 px-6 scrollbar-none">
-          <div className="flex gap-6 col-span-2 items-center">
-            <button onClick={() => dispatch(toggleMenu())}>
-              <Menu />
-            </button>
-            <img src="/youtube-logo.jpg" alt="youtube logo" width={110} />
-          </div>
           <Link to="/">
             <div className="flex p-2 gap-2 mt-4">
               <Home />

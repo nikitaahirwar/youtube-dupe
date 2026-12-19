@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      .container {
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+      header {
+        height: 50px;
+        flex-shrink: 0;
+        background-color: black;
+        color: white;
+      }
+      main {
+        display: flex;
+        flex: 1;
+        min-height: 0;
+      }
+      aside {
+        width: 200px;
+        flex-shrink: 0;
+        background-color: aqua;
+        transition: width 0.3s ease;
+      }
+      aside.collapsed {
+        width: 70px;
+      }
+      section {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+      }
+      #buttons {
+        display: flex;
+        gap: 10px;
+        padding: 10px;
+        overflow-x: auto;
+        flex-shrink: 0;
+      }
+      #videos {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+        padding: 10px;
+        overflow-y: auto;
+        min-height: 0;
+      }
+      .video-card {
+        border: 1px solid black;
+        padding: 10px;
+        height: 200px;
+        width: 100%;
+        min-width: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        header
+        <button id="toggleButton">Toggle Sidebar</button>
+      </header>
+      <main>
+        <aside id="sidebar">Sidebar</aside>
+        <section>
+          <div id="buttons"></div>
+          <div id="videos"></div>
+        </section>
+      </main>
+    </div>
+    <script>
+      const buttonsContainer = document.getElementById("buttons");
+      Array.from({ length: 30 }).forEach((_, index) => {
+        const button = document.createElement("button");
+        button.innerText = `Button ${index + 1}`;
+        buttonsContainer.appendChild(button);
+      });
+
+      const videosContainer = document.getElementById("videos");
+      Array.from({ length: 30 }).forEach((_, index) => {
+        const videoCard = document.createElement("div");
+        videoCard.className = "video-card";
+        videoCard.innerText = `Video Card ${index + 1}`;
+        videosContainer.appendChild(videoCard);
+      });
+
+      const sidebar = document.getElementById("sidebar");
+
+      document.getElementById("toggleButton").addEventListener("click", () => {
+        sidebar.classList.toggle("collapsed");
+      });
+    </script>
+  </body>
+</html>

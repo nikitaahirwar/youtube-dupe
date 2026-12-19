@@ -48,8 +48,8 @@ const Header = () => {
   };
 
   return (
-    <div className="w-full grid grid-flow-col md:px-4 md:m-2 text-sm md:text-lg shadow-lg">
-      <div className="flex gap-1 md:gap-6 col-span-2 items-center">
+    <div className="w-full h-16 shrink-0 bg-white grid grid-flow-col md:px-4 text-sm md:text-lg relative">
+      <div className="flex gap-1 ml-3 md:gap-6 col-span-2 items-center">
         <button onClick={() => dispatch(toggleMenu())}>
           <Menu />
         </button>
@@ -103,7 +103,7 @@ const Header = () => {
           className="rounded-full w-6 md:w-12"
           width={40}
           alt="user-photo"
-          src={userPhotoUrl}
+          src="/user-profile.avif"
         />
       </div>
     </div>

@@ -17,13 +17,15 @@ const VideoContainer = () => {
   };
 
   return (
-    <div className="flex flex-wrap">
-      {videos[0] && <AddVideoCard info={videos[0]} />}
-      {videos?.map((video) => (
-        <Link key={video.id} to={"/watch?v=" + video.id}>
-          <VideoCard info={video} />
-        </Link>
-      ))}
+    <div className="overflow-y-auto">
+      <div className="grid grid-cols-3 gap-4 p-4">
+        {/* {videos[0] && <AddVideoCard info={videos[0]} />} */}
+        {videos?.map((video) => (
+          <Link key={video.id} to={"/watch?v=" + video.id}>
+            <VideoCard info={video} />
+          </Link>
+        ))}
+      </div>
     </div>
   );
 };
