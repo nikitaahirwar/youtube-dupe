@@ -1,10 +1,11 @@
 import { Menu, Bell, Search, Plus } from "lucide-react";
-import { userPhotoUrl, YOUTUBE_SEARCH_API } from "../../utils/constant";
+import { YOUTUBE_SEARCH_API } from "../../utils/constant";
 import { useDispatch, useSelector } from "react-redux";
 import { toggleMenu } from "../../utils/appSlice";
 import { useEffect, useState } from "react";
 import { cacheResults } from "../../utils/searchSlice";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
+import "./header.css";
 
 const Header = () => {
   const dispatch = useDispatch();
@@ -48,41 +49,41 @@ const Header = () => {
   };
 
   return (
-    <div className="w-full h-16 shrink-0 bg-white grid grid-flow-col md:px-4 text-sm md:text-lg relative">
-      <div className="flex gap-1 ml-3 md:gap-6 col-span-2 items-center">
+    <div className="header-container">
+      <div className="logo-container">
         <button onClick={() => dispatch(toggleMenu())}>
           <Menu />
         </button>
         <img
-          className=" w-16 md:w-[120px]"
+          className="youtube-img"
           src="/youtube-logo.jpg"
           alt="youtube logo"
         />
       </div>
-      <div className="md:p-2 col-span-8 items-center">
-        <div className="flex py-1 md:py-0">
+      <div className="search-container">
+        <div className="search-input-container">
           <input
             type="text"
-            className="w-[60%] md:ml-0 ml-9 md:w-[80%] border rounded-l-full md:px-4 md:py-2 border-gray-400"
+            className="search-input"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             onFocus={() => setShowSuggestions(true)}
             onBlur={() => setShowSuggestions(false)}
           />
           <button
-            className="border border-gray-400 md:p-2 md:px-4 ml-[-1px] rounded-r-full"
+            className="search-button"
             onClick={() => handleSuggestionClick(searchQuery)}
           >
             <Search />
           </button>
         </div>
         {suggestions.length > 0 && showSuggestions && searchQuery && (
-          <div className="absolute bg-white md:w-[53rem] shadow-lg py-2 px-2 ml-2 rounded-lg border border-gray-100">
+          <div className="suggestions-dropdown">
             <ul>
               {suggestions?.map((suggestion) => (
                 <li
                   key={suggestion}
-                  className="py-2 px-2 shadow-sm  hover:bg-gray-100 cursor-pointer"
+                  className="suggestion-item"
                   onMouseDown={() => handleSuggestionClick(suggestion)}
                 >
                   {suggestion}
@@ -92,19 +93,13 @@ const Header = () => {
           </div>
         )}
       </div>
-      <div className="flex gap-4 justify-end col-span-2 items-center">
-        <button className="flex bg-gray-200 md:px-4 md:py-2 rounded-3xl font-medium">
+      <div className="user-container">
+        <button className="create-button">
           <Plus />
-          <span className="ml-2 md:inline-block hidden">Create</span>
+          <span>Create</span>
         </button>
         <Bell />
-
-        <img
-          className="rounded-full w-6 md:w-12"
-          width={40}
-          alt="user-photo"
-          src="/user-profile.avif"
-        />
+        <img className="user-photo" alt="user-photo" src="/user-profile.avif" />
       </div>
     </div>
   );

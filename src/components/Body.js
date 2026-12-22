@@ -2,18 +2,19 @@ import { Outlet } from "react-router-dom";
 import NavBar from "./NavBar";
 import Header from "./header/Header";
 import { useSelector } from "react-redux";
+import "./index.css";
 
 const Body = () => {
   const isMenuOpen = useSelector((store) => store.app.isMenuOpen);
 
   return (
-    <div className="h-screen flex flex-col overflow-y-hidden">
+    <div className="body-container">
       <Header />
-      <div className="flex flex-1 min-h-0">
-        <aside className={`shrink-0 h-full ${isMenuOpen ? "w-60" : "w-20"}`}>
+      <div className="main-container">
+        <aside className={`sidebar ${isMenuOpen ? "" : "sidebar-collapsed"}`}>
           <NavBar />
         </aside>
-        <main className="flex-1 flex flex-col min-w-0">
+        <main className="content">
           <Outlet />
         </main>
       </div>

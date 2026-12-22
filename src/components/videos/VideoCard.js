@@ -3,7 +3,7 @@ const VideoCard = ({ info }) => {
   const { channelTitle, title, thumbnails } = snippet;
 
   return (
-    <div className="p-2 m-2 h-[26rem]">
+    <div className="video-card-container">
       <img
         className="rounded-lg w-full h-[80%]"
         alt="thumbnail"

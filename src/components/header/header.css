@@ -1,0 +1,75 @@
+.header-container {
+  width: 100%;
+  flex-shrink: 0;
+  height: 4rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+}
+
+.logo-container,
+.user-container {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.youtube-img {
+  width: 6rem;
+}
+
+.search-container {
+  width: 40%;
+}
+
+.search-input-container {
+  width: 100%;
+  display: flex;
+}
+
+.search-input {
+  border: 1px solid #a0a3a9;
+  border-top-left-radius: 9999px;
+  border-bottom-left-radius: 9999px;
+  width: 80%;
+}
+
+.search-button {
+  border: 1px solid #a0a3a9;
+  border-top-right-radius: 9999px;
+  border-bottom-right-radius: 9999px;
+  padding: 0.5rem 1rem;
+}
+
+.suggestions-dropdown {
+  position: absolute;
+  background-color: white;
+  width: 31%;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  border: 1px solid #f3f4f6;
+}
+
+.suggestion-item {
+  padding: 0.5rem;
+  cursor: pointer;
+}
+
+.suggestion-item:hover {
+  background-color: #f3f4f6;
+}
+
+.create-button {
+  display: flex;
+  background-color: #e5e7eb;
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  gap: 0.4rem;
+}
+
+.user-photo {
+  border-radius: 9999px;
+  width: 3.5rem;
+}

@@ -56,9 +56,9 @@ const NavBar = () => {
                         transition-transform duration-300 ease-in-out
                         ${isMenuOpen ? "translate-x-0" : "-translate-x-full"}`}
       >
-        <div className="py-4 px-6 scrollbar-none">
+        <div className="py-4 px-4 scrollbar-none">
           <Link to="/">
-            <div className="flex p-2 gap-2 mt-4">
+            <div className="flex p-2 gap-2">
               <Home />
               Home
             </div>

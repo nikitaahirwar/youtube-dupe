@@ -29,9 +29,9 @@ const list = [
 ];
 const ButtonList = () => {
   return (
-    <div className="flex w-full shrink-0 bg-white overflow-x-auto [&::-webkit-scrollbar]:hidden">
+    <div className="buttons-container">
       {list.map((val) => (
-        <div key={val} className="shrink-0">
+        <div key={val} className="suggestion-button">
           <Button name={val} />
         </div>
       ))}
