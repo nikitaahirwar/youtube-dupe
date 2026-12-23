@@ -33,6 +33,7 @@
   border-top-left-radius: 9999px;
   border-bottom-left-radius: 9999px;
   width: 80%;
+  padding: 0.5rem 1rem;
 }
 
 .search-button {

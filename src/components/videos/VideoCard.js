@@ -12,7 +12,7 @@ const VideoCard = ({ info }) => {
       <div>
         <div className="font-bold py-2">{title}</div>
         <div>
-          {channelTitle}-{statistics.viewCount} views
+          {channelTitle}-{statistics?.viewCount} views
         </div>
       </div>
     </div>

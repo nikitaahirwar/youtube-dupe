@@ -1,0 +1,31 @@
+.navbar-item {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 1rem;
+  padding: 0.3rem;
+}
+
+.subscription-img {
+  border-radius: 50%;
+  border: 1px solid;
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+}
+
+.subscription-item {
+  display: flex;
+  gap: 1.5rem;
+  padding: 0.5rem;
+  margin-left: 10px;
+}
+
+.subscription-label {
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.subscriptions {
+  margin-top: -0.6rem;
+}

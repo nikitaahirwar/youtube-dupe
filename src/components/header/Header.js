@@ -1,5 +1,5 @@
 import { Menu, Bell, Search, Plus } from "lucide-react";
-import { YOUTUBE_SEARCH_API } from "../../utils/constant";
+import { YOUTUBE_SEARCH_API, YOUTUBE_VIDEOS_API } from "../../utils/constant";
 import { useDispatch, useSelector } from "react-redux";
 import { toggleMenu } from "../../utils/appSlice";
 import { useEffect, useState } from "react";
@@ -7,12 +7,13 @@ import { cacheResults } from "../../utils/searchSlice";
 import { useNavigate } from "react-router-dom";
 import "./header.css";
 
-const Header = () => {
+const Header = ({ onGoogleLogin, onLogout }) => {
   const dispatch = useDispatch();
   const [searchQuery, setSearchQuery] = useState("");
   const [suggestions, setSuggestions] = useState([]);
   const [showSuggestions, setShowSuggestions] = useState(false);
   const searchCache = useSelector((store) => store.search);
+  const isAuthenticated = useSelector((store) => store.auth.isAuthenticated);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -33,14 +34,24 @@ const Header = () => {
   }, [searchQuery]);
 
   const getSearchSuggestions = async () => {
-    const data = await fetch(YOUTUBE_SEARCH_API + searchQuery);
-    const json = await data.json();
-    setSuggestions(json[1]);
-    dispatch(
-      cacheResults({
-        [searchQuery]: json[1],
-      }),
-    );
+    try {
+      const data = await fetch(
+        YOUTUBE_SEARCH_API + encodeURIComponent(searchQuery),
+      );
+      if (!data.ok) {
+        throw new Error("Failed to fetch search suggestions");
+      }
+      const json = await data.json();
+      setSuggestions(json[1]);
+      dispatch(
+        cacheResults({
+          [searchQuery]: json[1],
+        }),
+      );
+    } catch (error) {
+      console.error("Search suggestions error:", error);
+      setSuggestions([]);
+    }
   };
 
   const handleSuggestionClick = (suggestion) => {
@@ -99,6 +110,12 @@ const Header = () => {
           <span>Create</span>
         </button>
         <Bell />
+        {isAuthenticated ? (
+          <button onClick={onLogout}>Logout</button>
+        ) : (
+          <button onClick={onGoogleLogin}>Sign in with Google</button>
+        )}
+
         <img className="user-photo" alt="user-photo" src="/user-profile.avif" />
       </div>
     </div>

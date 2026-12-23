@@ -1,19 +1,60 @@
 import { Outlet } from "react-router-dom";
-import NavBar from "./NavBar";
+import NavBar from "./navBar/NavBar";
 import Header from "./header/Header";
-import { useSelector } from "react-redux";
+import { useSelector, useDispatch } from "react-redux";
 import "./index.css";
+import { googleLogin, getSubscriptions } from "../utils/googleAuth";
+import { useState } from "react";
+import { setAccessToken, logout } from "../utils/authSlice";
+import { YOUTUBE_VIDEOS_API } from "../utils/constant";
+import { addVideos } from "../utils/videoSlice";
 
 const Body = () => {
+  const dispatch = useDispatch();
+
   const isMenuOpen = useSelector((store) => store.app.isMenuOpen);
+  const [subscriptions, setSubscriptions] = useState([]);
+
+  const handleGoogleLogin = () => {
+    googleLogin(async (accessToken) => {
+      dispatch(setAccessToken(accessToken));
+
+      try {
+        const data = await getSubscriptions(accessToken);
+        setSubscriptions(data);
+      } catch (error) {
+        console.error("Failed to fetch subscriptions:", error);
+      }
+    });
+  };
+
+  const handleLogout = async () => {
+    dispatch(logout());
+    setSubscriptions([]);
+
+    try {
+      const response = await fetch(YOUTUBE_VIDEOS_API);
+
+      if (!response.ok) {
+        throw new Error("Failed to fetch videos");
+      }
+
+      const json = await response.json();
+      dispatch(addVideos(json.items));
+    } catch (error) {
+      console.error("Failed to load home videos:", error);
+    }
+  };
 
   return (
     <div className="body-container">
-      <Header />
+      <Header onGoogleLogin={handleGoogleLogin} onLogout={handleLogout} />
+
       <div className="main-container">
         <aside className={`sidebar ${isMenuOpen ? "" : "sidebar-collapsed"}`}>
-          <NavBar />
+          <NavBar subscriptions={subscriptions} />
         </aside>
+
         <main className="content">
           <Outlet />
         </main>

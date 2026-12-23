@@ -17,10 +17,11 @@
 }
 
 .sidebar {
-  width: 200px;
+  width: 240px;
   flex-shrink: 0;
   transition: width 0.3s ease;
   overflow-y: auto;
+  font-size: 0.9rem;
 }
 .sidebar-collapsed {
   width: 50px;
