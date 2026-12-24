@@ -3,9 +3,13 @@ import NavBar from "./navBar/NavBar";
 import Header from "./header/Header";
 import { useSelector, useDispatch } from "react-redux";
 import "./index.css";
-import { googleLogin, getSubscriptions } from "../utils/googleAuth";
+import {
+  googleLogin,
+  getSubscriptions,
+  getUserProfile,
+} from "../utils/googleAuth";
 import { useState } from "react";
-import { setAccessToken, logout } from "../utils/authSlice";
+import { setAccessToken, logout, setUser } from "../utils/authSlice";
 import { YOUTUBE_VIDEOS_API } from "../utils/constant";
 import { addVideos } from "../utils/videoSlice";
 
@@ -20,10 +24,16 @@ const Body = () => {
       dispatch(setAccessToken(accessToken));
 
       try {
-        const data = await getSubscriptions(accessToken);
-        setSubscriptions(data);
+        const [subscriptionsData, userData] = await Promise.all([
+          getSubscriptions(accessToken),
+          getUserProfile(accessToken),
+        ]);
+
+        setSubscriptions(subscriptionsData);
+        console.log("user data", userData);
+        dispatch(setUser(userData));
       } catch (error) {
-        console.error("Failed to fetch subscriptions:", error);
+        console.error("Login data fetching failed:", error);
       }
     });
   };

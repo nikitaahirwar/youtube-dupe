@@ -1,4 +1,12 @@
-import { Menu, Bell, Search, Plus } from "lucide-react";
+import {
+  Menu,
+  Bell,
+  Search,
+  Plus,
+  LogInIcon,
+  Languages,
+  CircleUserRound,
+} from "lucide-react";
 import { YOUTUBE_SEARCH_API, YOUTUBE_VIDEOS_API } from "../../utils/constant";
 import { useDispatch, useSelector } from "react-redux";
 import { toggleMenu } from "../../utils/appSlice";
@@ -11,9 +19,12 @@ const Header = ({ onGoogleLogin, onLogout }) => {
   const dispatch = useDispatch();
   const [searchQuery, setSearchQuery] = useState("");
   const [suggestions, setSuggestions] = useState([]);
+  const [showProfileMenu, setShowProfileMenu] = useState(false);
   const [showSuggestions, setShowSuggestions] = useState(false);
   const searchCache = useSelector((store) => store.search);
   const isAuthenticated = useSelector((store) => store.auth.isAuthenticated);
+  const user = useSelector((store) => store.auth.user);
+  console.log("userr", user);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -105,18 +116,62 @@ const Header = ({ onGoogleLogin, onLogout }) => {
         )}
       </div>
       <div className="user-container">
-        <button className="create-button">
-          <Plus />
-          <span>Create</span>
-        </button>
-        <Bell />
         {isAuthenticated ? (
-          <button onClick={onLogout}>Logout</button>
+          <>
+            <button className="create-button">
+              <Plus />
+              <span>Create</span>
+            </button>
+            <Bell />
+            <div
+              className="profile-wrapper"
+              onBlur={(e) => {
+                if (!e.currentTarget.contains(e.relatedTarget)) {
+                  setShowProfileMenu(false);
+                }
+              }}
+            >
+              <button onClick={() => setShowProfileMenu((prev) => !prev)}>
+                <img
+                  className="user-photo"
+                  alt={user?.name}
+                  src={user?.picture}
+                  referrerPolicy="no-referrer"
+                />
+              </button>
+              {showProfileMenu && (
+                <div className="profile-dropdown">
+                  <div className="profile-info">
+                    <img
+                      className="user-photo-info"
+                      alt={user?.name}
+                      src={user?.picture}
+                      referrerPolicy="no-referrer"
+                    />
+                    <div className="profile-details">
+                      <div className="profile-name">{user?.name}</div>
+                      <div className="profile-email">{user?.email}</div>
+                    </div>
+                  </div>
+                  <div className="profile-divider"></div>
+                  <button onClick={onLogout} className="button-options">
+                    <LogInIcon />
+                    Sign out
+                  </button>
+                  <button className="button-options">
+                    <Languages />
+                    Display language: English
+                  </button>
+                </div>
+              )}
+            </div>
+          </>
         ) : (
-          <button onClick={onGoogleLogin}>Sign in with Google</button>
+          <button onClick={onGoogleLogin} className="sign-in-button">
+            <CircleUserRound />
+            Sign in
+          </button>
         )}
-
-        <img className="user-photo" alt="user-photo" src="/user-profile.avif" />
       </div>
     </div>
   );

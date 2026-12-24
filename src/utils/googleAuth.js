@@ -5,8 +5,8 @@ export const googleLogin = (onSuccess) => {
   const client = window.google.accounts.oauth2.initTokenClient({
     client_id: CLIENT_ID,
 
-    scope: "https://www.googleapis.com/auth/youtube.readonly",
-
+    scope:
+      "openid profile email https://www.googleapis.com/auth/youtube.readonly",
     callback: (response) => {
       if (response.error) {
         console.error("Google authentication failed", response);
@@ -18,6 +18,23 @@ export const googleLogin = (onSuccess) => {
   });
 
   client.requestAccessToken();
+};
+
+export const getUserProfile = async (accessToken) => {
+  const response = await fetch(
+    "https://openidconnect.googleapis.com/v1/userinfo",
+    {
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+      },
+    },
+  );
+
+  if (!response.ok) {
+    throw new Error("Failed to fetch user profile");
+  }
+
+  return await response.json();
 };
 
 export const getSubscriptions = async (accessToken) => {

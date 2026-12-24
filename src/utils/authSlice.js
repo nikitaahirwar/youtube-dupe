@@ -15,6 +15,10 @@ const authSlice = createSlice({
       state.isAuthenticated = true;
     },
 
+    setUser: (state, action) => {
+      state.user = action.payload;
+    },
+
     logout: (state) => {
       state.accessToken = null;
       state.isAuthenticated = false;
@@ -23,6 +27,5 @@ const authSlice = createSlice({
   },
 });
 
-export const { setAccessToken, logout } = authSlice.actions;
-
+export const { setAccessToken, setUser, logout } = authSlice.actions;
 export default authSlice.reducer;
