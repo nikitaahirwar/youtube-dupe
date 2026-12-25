@@ -7,6 +7,7 @@ import {
   googleLogin,
   getSubscriptions,
   getUserProfile,
+  getSubscriptionVideos,
 } from "../utils/googleAuth";
 import { useState } from "react";
 import { setAccessToken, logout, setUser } from "../utils/authSlice";
@@ -17,6 +18,7 @@ const Body = () => {
   const dispatch = useDispatch();
 
   const isMenuOpen = useSelector((store) => store.app.isMenuOpen);
+  const accessToken = useSelector((store) => store.auth.accessToken);
   const [subscriptions, setSubscriptions] = useState([]);
 
   const handleGoogleLogin = () => {
@@ -36,6 +38,20 @@ const Body = () => {
         console.error("Login data fetching failed:", error);
       }
     });
+  };
+
+  const handleSubscriptionsClick = async () => {
+    if (!accessToken || subscriptions.length === 0) {
+      return;
+    }
+
+    try {
+      const videos = await getSubscriptionVideos(accessToken, subscriptions);
+
+      dispatch(addVideos(videos));
+    } catch (error) {
+      console.error("Failed to fetch subscription videos:", error);
+    }
   };
 
   const handleLogout = async () => {
@@ -62,7 +78,10 @@ const Body = () => {
 
       <div className="main-container">
         <aside className={`sidebar ${isMenuOpen ? "" : "sidebar-collapsed"}`}>
-          <NavBar subscriptions={subscriptions} />
+          <NavBar
+            subscriptions={subscriptions}
+            onSubscriptionsClick={handleSubscriptionsClick}
+          />
         </aside>
 
         <main className="content">

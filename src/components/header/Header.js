@@ -24,7 +24,6 @@ const Header = ({ onGoogleLogin, onLogout }) => {
   const searchCache = useSelector((store) => store.search);
   const isAuthenticated = useSelector((store) => store.auth.isAuthenticated);
   const user = useSelector((store) => store.auth.user);
-  console.log("userr", user);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -43,6 +42,12 @@ const Header = ({ onGoogleLogin, onLogout }) => {
       clearTimeout(timer);
     };
   }, [searchQuery]);
+
+  useEffect(() => {
+    if (!isAuthenticated) {
+      setShowProfileMenu(false);
+    }
+  }, [isAuthenticated]);
 
   const getSearchSuggestions = async () => {
     try {
@@ -125,6 +130,7 @@ const Header = ({ onGoogleLogin, onLogout }) => {
             <Bell />
             <div
               className="profile-wrapper"
+              tabIndex={0}
               onBlur={(e) => {
                 if (!e.currentTarget.contains(e.relatedTarget)) {
                   setShowProfileMenu(false);

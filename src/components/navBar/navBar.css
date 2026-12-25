@@ -29,3 +29,16 @@
 .subscriptions {
   margin-top: -0.6rem;
 }
+
+.navbar-item-content {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.menu-open-aside {
+  padding: 0.5rem 1rem;
+}
+
+.menu-closed-aside {
+  padding: 0.5rem 0.4rem;
+}

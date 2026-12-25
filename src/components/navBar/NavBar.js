@@ -11,86 +11,66 @@ import {
   ArrowDownToLine,
   PlaySquare,
 } from "lucide-react";
+
 import { useSelector } from "react-redux";
 import { Link } from "react-router-dom";
 import NavBarItem from "./navBarItem";
 
-const NavBar = ({ subscriptions }) => {
+const mainNavItems = [
+  { label: "Home", icon: Home, path: "/" },
+  { label: "Shorts", icon: CirclePlay, path: "/shorts" },
+  { label: "Subscriptions", icon: PlaySquare, hasDropdown: true },
+  { label: "You", icon: UserCircle, hasDropdown: true },
+];
+
+const userItems = [
+  { label: "Your channel", icon: UserSquare2 },
+  { label: "History", icon: History },
+  { label: "Playlists", icon: ListVideo },
+  { label: "Watch later", icon: Clock },
+  { label: "Liked videos", icon: ThumbsUp },
+  { label: "Your videos", icon: VideoIcon },
+  { label: "Downloads", icon: ArrowDownToLine },
+];
+
+const NavBar = ({ subscriptions, onSubscriptionsClick }) => {
   const isMenuOpen = useSelector((store) => store.app.isMenuOpen);
 
-  if (!isMenuOpen) {
-    return (
-      <div className="py-1 md:p-2">
-        <Link to="/">
-          <NavBarItem icon={<Home size={22} />} />
-        </Link>
-        <div>
-          <NavBarItem icon={<CirclePlay size={22} />} />
-        </div>
-        <div>
-          <NavBarItem
-            icon={<PlaySquare size={22} />}
-            subscriptions={subscriptions}
-          />
-        </div>
-        <div>
-          <NavBarItem icon={<UserCircle size={22} />} />
-        </div>
-      </div>
+  const renderNavItem = (item) => {
+    const Icon = item.icon;
+
+    const navItem = (
+      <NavBarItem
+        label={item.label}
+        icon={<Icon size={22} />}
+        isMenuOpen={isMenuOpen}
+        subItems={
+          item.label === "Subscriptions"
+            ? subscriptions
+            : item.label === "You"
+              ? userItems
+              : []
+        }
+        hasDropdown={item.hasDropdown}
+        onClick={
+          item.label === "Subscriptions" ? onSubscriptionsClick : undefined
+        }
+      />
     );
-  }
+
+    return item.path ? (
+      <Link to={item.path} key={item.label}>
+        {navItem}
+      </Link>
+    ) : (
+      <div key={item.label}>{navItem}</div>
+    );
+  };
+
   return (
-    <div>
-      <aside>
-        <div className="py-4 px-4">
-          <Link to="/">
-            <NavBarItem icon={<Home size={22} />} label="Home" />
-          </Link>
-          <div>
-            <NavBarItem icon={<CirclePlay size={22} />} label="Shorts" />
-          </div>
-          <div>
-            <NavBarItem
-              icon={<PlaySquare size={22} />}
-              label="Subscriptions"
-              subscriptions={subscriptions}
-            />
-          </div>
-          <div>
-            <NavBarItem icon={<UserCircle size={22} />} label="You" />
-          </div>
-          <ul>
-            <li className="flex p-2 gap-2">
-              <NavBarItem
-                icon={<UserSquare2 size={22} />}
-                label="Your channel"
-              />
-            </li>
-            <li className="flex p-2 gap-2">
-              <NavBarItem icon={<History size={22} />} label="History" />
-            </li>
-            <li className="flex p-2 gap-2">
-              <NavBarItem icon={<ListVideo size={22} />} label="Playlists" />
-            </li>
-            <li className="flex p-2 gap-2">
-              <NavBarItem icon={<Clock size={22} />} label="Watch later" />
-            </li>
-            <li className="flex p-2 gap-2">
-              <NavBarItem icon={<ThumbsUp size={22} />} label="Liked videos" />
-            </li>
-            <li className="flex p-2 gap-2">
-              <NavBarItem icon={<VideoIcon size={22} />} label="Your videos" />
-            </li>
-            <li className="flex p-2 gap-2">
-              <NavBarItem
-                icon={<ArrowDownToLine size={22} />}
-                label="Downloads"
-              />
-            </li>
-          </ul>
-        </div>
-      </aside>
-    </div>
+    <aside className={isMenuOpen ? "menu-open-aside" : "menu-closed-aside"}>
+      {mainNavItems.map(renderNavItem)}
+    </aside>
   );
 };
 
